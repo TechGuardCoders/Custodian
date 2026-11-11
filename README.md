@@ -54,3 +54,15 @@ pytest -q
 ## License
 
 MIT
+
+## Docker
+
+Multi-stage, multi-arch (`linux/amd64` + `linux/arm64`), runs as non-root.
+
+```bash
+docker build -t custodian .
+docker run --rm custodian
+```
+
+The build stage runs the test suite as a gate; the runtime stage ships only
+the module on `python:3.12-slim` under a non-root user.
